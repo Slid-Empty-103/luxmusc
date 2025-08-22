@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Luxe Player — Room</title>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;500;700;900&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/styles.css">
+</head>
+<body class="page-player">
+  <canvas id="starsCanvas" class="bg-canvas"></canvas>
+  <div class="moon" aria-hidden="true"></div>
+  <svg class="clouds" viewBox="0 0 1200 200" preserveAspectRatio="none" aria-hidden="true">
+    <defs><linearGradient id="g1" x1="0" x2="1"><stop offset="0" stop-color="#fff" stop-opacity="0.08"/><stop offset="1" stop-color="#fff" stop-opacity="0.02"/></linearGradient></defs>
+    <g fill="url(#g1)"><ellipse cx="100" cy="80" rx="260" ry="60"/><ellipse cx="420" cy="60" rx="200" ry="50"/><ellipse cx="800" cy="70" rx="280" ry="70"/><ellipse cx="1120" cy="60" rx="160" ry="45"/></g>
+  </svg>
+
+  <header class="topbar">
+    <div class="brand-left">
+      <div class="logo-blob"></div>
+      <div>
+        <div class="small-muted">Luxe Player</div>
+        <div class="tiny-muted">Private room</div>
+      </div>
+    </div>
+    <div class="controls-right">
+      <button id="downloadAll" class="btn special">Скачать всё</button>
+      <button id="logout" class="btn ghost">Выйти</button>
+    </div>
+  </header>
+
+  <main class="container">
+    <section class="left-col panel">
+      <h2>Плейлист</h2>
+      <div id="trackList" class="track-list" aria-live="polite"></div>
+    </section>
+
+    <aside class="right-col panel">
+      <h3>Визуализатор</h3>
+      <canvas id="vis" class="vis-canvas"></canvas>
+
+      <div class="control-block">
+        <label>Чувствительность</label>
+        <input id="sensitivity" type="range" min="0.8" max="3" step="0.1" value="1.6">
+      </div>
+
+      <div class="control-block">
+        <label>Тема</label>
+        <div class="theme-buttons">
+          <button id="themeNight" class="btn ghost">Night</button>
+          <button id="themePulse" class="btn ghost">Pulse</button>
+        </div>
+      </div>
+    </aside>
+  </main>
+
+  <footer class="foot">
+    <small>Файлы читаются из <code>/music/manifest.json</code>. Положи mp3 в /music/ и сгенерируй manifest.json (tools/generate_manifest.js).</small>
+  </footer>
+
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/jszip/3.10.1/jszip.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/FileSaver.js/2.0.5/FileSaver.min.js"></script>
+  <script src="js/player.js"></script>
+</body>
+</html>

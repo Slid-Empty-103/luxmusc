@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Luxe — Вход</title>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;500;700;900&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/styles.css">
+</head>
+<body class="page-index">
+  <canvas id="starsCanvas" class="bg-canvas"></canvas>
+  <div class="moon" aria-hidden="true"></div>
+  <svg class="clouds" viewBox="0 0 1200 200" preserveAspectRatio="none" aria-hidden="true">
+    <defs><linearGradient id="g1" x1="0" x2="1"><stop offset="0" stop-color="#fff" stop-opacity="0.08"/><stop offset="1" stop-color="#fff" stop-opacity="0.02"/></linearGradient></defs>
+    <g fill="url(#g1)"><ellipse cx="100" cy="80" rx="260" ry="60"/><ellipse cx="420" cy="60" rx="200" ry="50"/><ellipse cx="800" cy="70" rx="280" ry="70"/><ellipse cx="1120" cy="60" rx="160" ry="45"/></g>
+  </svg>
+
+  <main class="panel center-panel" role="main">
+    <div class="brand-row">
+      <div class="logo-blob" aria-hidden="true"></div>
+      <h1 class="brand-title">Luxe Player</h1>
+    </div>
+
+    <p class="lead">Закрытая комната. Введите пароль, чтобы продолжить.</p>
+
+    <div class="login-row">
+      <input id="pw" class="input" type="password" placeholder="Пароль" aria-label="Пароль" />
+      <button id="go" class="btn special">Войти</button>
+    </div>
+
+    <p class="small">Сайт статичен, готов для GitHub Pages.</p>
+  </main>
+
+  <script src="js/index.js"></script>
+</body>
+</html>

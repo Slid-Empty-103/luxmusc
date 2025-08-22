@@ -1,2 +1,34 @@
-# Auto detect text files and perform LF normalization
+# Auto-detect text files and perform LF normalization for unknown files
 * text=auto
+
+# Force LF line endings for web/text files (GitHub Pages target: Linux)
+*.html text eol=lf
+*.htm  text eol=lf
+*.css  text eol=lf
+*.js   text eol=lf
+*.json text eol=lf
+*.md   text eol=lf
+*.yml  text eol=lf
+*.yaml text eol=lf
+*.svg  text eol=lf
+*.txt  text eol=lf
+*.sh   text eol=lf
+*.py   text eol=lf
+
+# Ensure manifest and config files are text
+/music/manifest.json text eol=lf
+/tools/* text eol=lf
+
+# Mark media/binaries as binary (no EOL normalization, no diffs)
+*.mp3  binary
+*.m4a  binary
+*.wav  binary
+*.flac binary
+*.jpg  binary
+*.jpeg binary
+*.png  binary
+*.gif  binary
+*.webp binary
+*.ico  binary
+*.zip  binary
+*.gz   binary

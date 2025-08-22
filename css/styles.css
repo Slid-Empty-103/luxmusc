@@ -1,0 +1,89 @@
+:root{
+  --bg:#030416;
+  --panel: rgba(255,255,255,0.03);
+  --muted: rgba(255,255,255,0.62);
+  --btn-start: #07193b; /* тёмно-синий */
+  --btn-end: #290c3a;   /* тёмно-фиолетовый */
+  --glass-border: rgba(255,255,255,0.06);
+}
+
+/* базовые */
+*{box-sizing:border-box}
+html,body{height:100%;margin:0;font-family:Inter,system-ui,-apple-system,"Segoe UI",Roboto,Helvetica,Arial;background:
+  radial-gradient(1200px 900px at 10% 0%, rgba(20,10,40,0.12), transparent 20%),
+  linear-gradient(180deg,#020316,#071026); color:#fff; overflow:hidden}
+
+/* звёздное поле-каркас (canvas) */
+.bg-canvas{position:fixed;inset:0;z-index:0;pointer-events:none}
+
+/* полумесяц — круг с вырезом: псевдоэлемент создаёт тёмный "пятно", формируя полумесяц */
+.moon{
+  position:fixed; right:8%; top:6%; width:160px; height:160px; z-index:1;
+  border-radius:50%; filter: drop-shadow(0 22px 40px rgba(0,0,0,0.8));
+  background: radial-gradient(circle at 28% 28%, #fffdf0 0%, #fff1c0 18%, #ffe8a6 40%, rgba(255,255,255,0.02) 100%);
+  box-shadow: inset -8px -14px 30px rgba(0,0,0,0.12);
+}
+.moon::after{
+  content:""; position:absolute; right:-26px; top:10px; width:140px; height:140px; border-radius:50%;
+  background: rgba(3,3,8,0.96);
+  transform: rotate(-12deg);
+  /* немного мягкости по краю */
+  box-shadow: 0 0 24px rgba(3,3,8,0.6);
+}
+
+/* облака */
+.clouds{position:fixed;left:-10%;top:40%;width:120%;height:260px;z-index:0;pointer-events:none;opacity:0.14}
+
+/* панель */
+.center-panel{position:relative;z-index:2;max-width:920px;margin:80px auto;padding:28px;border-radius:18px;background:linear-gradient(180deg, rgba(255,255,255,0.02), rgba(255,255,255,0.01));border:1px solid var(--glass-border);box-shadow:0 30px 60px rgba(0,0,0,0.7);backdrop-filter: blur(10px)}
+.brand-row{display:flex;align-items:center;gap:14px}
+.logo-blob{width:54px;height:54px;border-radius:14px;background:linear-gradient(135deg,var(--btn-start),var(--btn-end));box-shadow:0 12px 30px rgba(20,10,40,0.25)}
+.brand-title{margin:0;font-weight:900;font-size:28px}
+.lead{color:var(--muted);margin:10px 0}
+
+/* новые кнопки: gradient dark blue -> dark purple, внутренние звёздочки (canvas) */
+.btn {
+  position:relative;
+  overflow:hidden;
+  padding:10px 16px;
+  border-radius:12px;
+  border:0;
+  cursor:pointer;
+  font-weight:800;
+  color:#fff;
+  letter-spacing:0.3px;
+  min-width:110px;
+  z-index:2;
+  user-select:none;
+  -webkit-user-select:none;
+}
+.btn.special{
+  background: linear-gradient(90deg, var(--btn-start), var(--btn-end));
+  box-shadow: 0 10px 30px rgba(10,6,30,0.6);
+  border: 1px solid rgba(255,255,255,0.04);
+}
+
+/* star-layer: canvas inside button to draw stars (JS will create canvas.star-layer) */
+.btn .star-layer {
+  position:absolute; inset:0; z-index:1; pointer-events:none; opacity:1; transition: opacity .45s ease;
+  mix-blend-mode:screen;
+}
+
+/* on hover - disperse: we set class .disperse via JS to trigger particle animation and fade canvas */
+.btn.dispersing .star-layer { opacity:0; transition: opacity .6s ease; }
+
+/* ghost btn */
+.btn.ghost { background:transparent; border:1px solid rgba(255,255,255,0.08); color:#fff; box-shadow:none }
+
+/* small form inputs */
+.login-row{display:flex;gap:12px;margin-top:18px;align-items:center}
+.input{flex:1;padding:12px 14px;border-radius:12px;border:1px solid rgba(255,255,255,0.06);background:rgba(0,0,0,0.45);color:#fff;font-weight:600}
+
+/* small text */
+.small{margin-top:8px;color:rgba(255,255,255,0.22);font-size:13px}
+
+/* responsive */
+@media (max-width:720px){
+  .center-panel{margin:28px 18px}
+  .moon{display:none}
+}
